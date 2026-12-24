@@ -27,14 +27,34 @@ public class ConfigReader {
                 properties.getProperty("healing.enabled", "false"));
     }
 
-    public static String getOpenAIKey() {
-        // Prefer the environment so the real key never has to be committed
-        String envKey = System.getenv("OPENAI_API_KEY");
-        if (envKey != null && !envKey.trim().isEmpty()) {
-            return envKey.trim();
+    public static String getAiUrl() {
+        return required("ai.url");
+    }
+
+    public static String getAiModel() {
+        return required("ai.model");
+    }
+
+    public static int getAiMaxHtmlChars() {
+        return Integer.parseInt(required("ai.max.html.chars"));
+    }
+
+    /** Name of the environment variable holding the API key. */
+    public static String getAiKeyEnv() {
+        return required("ai.key.env");
+    }
+
+    /** The key comes only from the environment, so it can never be committed. */
+    public static String getAiKey() {
+        String key = System.getenv(getAiKeyEnv());
+        return key == null ? "" : key.trim();
+    }
+
+    private static String required(String name) {
+        String value = properties.getProperty(name, "").trim();
+        if (value.isEmpty()) {
+            throw new IllegalStateException("Missing in config.properties: " + name);
         }
-        return properties.getProperty("openai.key");
+        return value;
     }
 }
-
-

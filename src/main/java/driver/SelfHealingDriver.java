@@ -34,7 +34,7 @@ public class SelfHealingDriver
 	public SelfHealingDriver(WebDriver driver) {
 		this.driver = driver;
 		this.healingEnabled = ConfigReader.isHealingEnabled();
-		this.healer = new OpenAIHealer(ConfigReader.getOpenAIKey());
+		this.healer = new OpenAIHealer(ConfigReader.getAiKey());
 	}
 
 	@Override

@@ -7,16 +7,15 @@ import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 import org.openqa.selenium.By;
+import utils.ConfigReader;
 import utils.XPathUtils;
 
 import java.util.concurrent.TimeUnit;
 
+/** Works with any OpenAI-compatible provider (Groq, OpenAI, ...); see config.properties. */
 public class OpenAIHealer {
 
-    private static final String OPENAI_URL =
-            "https://api.openai.com/v1/chat/completions";
-
-    private static final int MAX_DOM_CHARS = 100_000;
+    private static final int MAX_RATE_LIMIT_WAIT_SECONDS = 65;
 
     private final OkHttpClient client;
     private final String apiKey;
@@ -32,16 +31,15 @@ public class OpenAIHealer {
 
     public By heal(String brokenXpath, String pageSource) {
 
-        // Fail early with a clear message (also catches the masked placeholder key)
-        if (apiKey == null || apiKey.trim().length() < 20) {
-            throw new IllegalStateException(
-                    "No valid OpenAI key. Set the OPENAI_API_KEY environment variable.");
+        if (apiKey == null || apiKey.isEmpty()) {
+            throw new IllegalStateException("No AI key. Set the "
+                    + ConfigReader.getAiKeyEnv() + " environment variable.");
         }
 
-        String dom = cleanDom(pageSource);
+        String dom = cleanDom(pageSource, ConfigReader.getAiMaxHtmlChars());
 
         JSONObject body = new JSONObject();
-        body.put("model", "gpt-5-mini");
+        body.put("model", ConfigReader.getAiModel());
         // No "temperature": gpt-5 models reject any non-default value with HTTP 400
 
         JSONArray messages = new JSONArray();
@@ -59,7 +57,7 @@ public class OpenAIHealer {
         body.put("messages", messages);
 
         Request request = new Request.Builder()
-                .url(OPENAI_URL)
+                .url(ConfigReader.getAiUrl())
                 .addHeader("Authorization", "Bearer " + apiKey)
                 .addHeader("Content-Type", "application/json")
                 .post(RequestBody.create(
@@ -67,15 +65,9 @@ public class OpenAIHealer {
                         MediaType.parse("application/json")))
                 .build();
 
-        try (Response response = client.newCall(request).execute()) {
-
-            if (!response.isSuccessful()) {
-                throw new RuntimeException("OpenAI error: HTTP " + response.code()
-                        + " " + response.body().string());
-            }
-
+        try {
             String raw =
-                    new JSONObject(response.body().string())
+                    new JSONObject(send(request))
                             .getJSONArray("choices")
                             .getJSONObject(0)
                             .getJSONObject("message")
@@ -90,8 +82,43 @@ public class OpenAIHealer {
         }
     }
 
+    /** Sends the request; if rate limited, waits as long as the provider asks and retries once. */
+    private String send(Request request) throws Exception {
+
+        for (int attempt = 1; ; attempt++) {
+
+            long waitSeconds;
+
+            try (Response response = client.newCall(request).execute()) {
+
+                String text = response.body().string();
+                if (response.isSuccessful()) {
+                    return text;
+                }
+
+                waitSeconds = retryAfterSeconds(response.header("retry-after"));
+                if (response.code() != 429 || attempt > 1
+                        || waitSeconds > MAX_RATE_LIMIT_WAIT_SECONDS) {
+                    throw new RuntimeException("AI provider error: HTTP "
+                            + response.code() + " " + text);
+                }
+            }
+
+            System.out.println("AI rate limit reached, retrying in " + waitSeconds + "s");
+            Thread.sleep(waitSeconds * 1000);
+        }
+    }
+
+    private static long retryAfterSeconds(String header) {
+        try {
+            return (long) Math.ceil(Double.parseDouble(header)) + 1;
+        } catch (RuntimeException e) { // header missing or not a number
+            return 30;
+        }
+    }
+
     /** Drops everything useless for locating elements, so the real markup fits in the prompt. */
-    static String cleanDom(String pageSource) {
+    static String cleanDom(String pageSource, int maxChars) {
 
         Document doc = Jsoup.parse(pageSource);
         doc.outputSettings().prettyPrint(false);
@@ -107,9 +134,14 @@ public class OpenAIHealer {
         doc.select("textarea").empty();
 
         String dom = doc.body().outerHtml();
-        if (dom.length() > MAX_DOM_CHARS) {
+        if (dom.length() > maxChars) {
+            // CSS classes are usually the bulk of the markup and the least stable locator
+            doc.select("[class]").removeAttr("class");
+            dom = doc.body().outerHtml();
+        }
+        if (dom.length() > maxChars) {
             System.out.println("WARNING: page too large, HTML sent to AI was truncated");
-            dom = dom.substring(0, MAX_DOM_CHARS);
+            dom = dom.substring(0, maxChars);
         }
         return dom;
     }
