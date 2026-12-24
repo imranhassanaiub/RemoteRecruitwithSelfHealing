@@ -1,0 +1,28 @@
+services:
+  chrome:
+    image: selenium/standalone-chrome:4.52.0-20261101
+    shm_size: 2gb
+    ports:
+      - "127.0.0.1:7900:7900"   # watch the browser: http://localhost:7900 (password: secret)
+    healthcheck:
+      test: ["CMD", "/opt/bin/check-grid.sh", "--host", "0.0.0.0", "--port", "4444"]
+      interval: 5s
+      timeout: 30s
+      retries: 12
+
+  tests:
+    build: .
+    image: ${TEST_IMAGE:-remoterecruit-tests:local}
+    depends_on:
+      chrome:
+        condition: service_healthy
+    environment:
+      SELENIUM_REMOTE_URL: http://chrome:4444
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      EMPLOYER_EMAIL: ${EMPLOYER_EMAIL:-}
+      EMPLOYER_PASSWORD: ${EMPLOYER_PASSWORD:-}
+      JOBSEEKER_EMAIL: ${JOBSEEKER_EMAIL:-}
+      JOBSEEKER_PASSWORD: ${JOBSEEKER_PASSWORD:-}
+    volumes:
+      - ./reports/surefire:/app/target/surefire-reports
+      - ./reports/screenshots:/app/target/screenshots
