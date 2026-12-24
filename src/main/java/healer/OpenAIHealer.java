@@ -3,6 +3,9 @@ package healer;
 import okhttp3.*;
 import org.json.JSONArray;
 import org.json.JSONObject;
+import org.jsoup.Jsoup;
+import org.jsoup.nodes.Document;
+import org.jsoup.nodes.Element;
 import org.openqa.selenium.By;
 import utils.XPathUtils;
 
@@ -12,6 +15,8 @@ public class OpenAIHealer {
 
     private static final String OPENAI_URL =
             "https://api.openai.com/v1/chat/completions";
+
+    private static final int MAX_DOM_CHARS = 100_000;
 
     private final OkHttpClient client;
     private final String apiKey;
@@ -27,12 +32,17 @@ public class OpenAIHealer {
 
     public By heal(String brokenXpath, String pageSource) {
 
-        String dom = pageSource.substring(
-                0, Math.min(pageSource.length(), 12000));
+        // Fail early with a clear message (also catches the masked placeholder key)
+        if (apiKey == null || apiKey.trim().length() < 20) {
+            throw new IllegalStateException(
+                    "No valid OpenAI key. Set the OPENAI_API_KEY environment variable.");
+        }
+
+        String dom = cleanDom(pageSource);
 
         JSONObject body = new JSONObject();
         body.put("model", "gpt-5-mini");
-        body.put("temperature", 0);
+        // No "temperature": gpt-5 models reject any non-default value with HTTP 400
 
         JSONArray messages = new JSONArray();
 
@@ -60,7 +70,8 @@ public class OpenAIHealer {
         try (Response response = client.newCall(request).execute()) {
 
             if (!response.isSuccessful()) {
-                throw new RuntimeException("OpenAI error: " + response);
+                throw new RuntimeException("OpenAI error: HTTP " + response.code()
+                        + " " + response.body().string());
             }
 
             String raw =
@@ -72,13 +83,35 @@ public class OpenAIHealer {
 
             String xpath = XPathUtils.sanitizeXPath(raw);
 
-            System.out.println("🤖 GPT-4 healed XPath: " + xpath);
-
             return By.xpath(xpath);
 
         } catch (Exception e) {
-            throw new RuntimeException("AI healing failed", e);
+            throw new RuntimeException("AI healing failed: " + e.getMessage(), e);
         }
+    }
+
+    /** Drops everything useless for locating elements, so the real markup fits in the prompt. */
+    static String cleanDom(String pageSource) {
+
+        Document doc = Jsoup.parse(pageSource);
+        doc.outputSettings().prettyPrint(false);
+        doc.select("script, style, noscript, link, meta, svg, template").remove();
+
+        for (Element el : doc.select("[style], [src], [srcset]")) {
+            el.removeAttr("style").removeAttr("src").removeAttr("srcset");
+        }
+        // Never send typed values (emails, passwords) to the AI
+        for (Element el : doc.select("input:not([type=submit]):not([type=button])")) {
+            el.removeAttr("value");
+        }
+        doc.select("textarea").empty();
+
+        String dom = doc.body().outerHtml();
+        if (dom.length() > MAX_DOM_CHARS) {
+            System.out.println("WARNING: page too large, HTML sent to AI was truncated");
+            dom = dom.substring(0, MAX_DOM_CHARS);
+        }
+        return dom;
     }
 
     private String buildPrompt(String brokenXpath, String dom) {
@@ -91,7 +124,9 @@ public class OpenAIHealer {
           .append(dom)
           .append("\n\nTask:\n")
           .append("- Identify the intended element\n")
-          .append("- Generate the most stable XPath\n")
+          .append("- Generate the most stable XPath, matching exactly one element\n")
+          .append("- Prefer id, name, type, aria-label, placeholder or visible text\n")
+          .append("- Avoid positional paths: script, style and svg tags were removed from this HTML\n")
           .append("- Return ONLY XPath\n");
 
         return sb.toString();

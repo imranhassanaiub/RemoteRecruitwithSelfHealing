@@ -22,18 +22,24 @@ public class XPathUtils {
             throw new RuntimeException("AI returned empty XPath");
         }
 
-        String xpath = aiResponse.trim();
+        // Models often add ```xpath fences, quotes, or an "XPath:" prefix
+        for (String line : aiResponse.split("\\R")) {
 
-        xpath = xpath.replace("```", "");
-        xpath = xpath.replaceAll("^xpath\\s*=", "");
-        xpath = xpath.replaceAll("^\"|\"$", "");
+            String xpath = line.replace("`", "").trim();
+            xpath = xpath.replaceFirst("(?i)^xpath\\s*[=:]\\s*", "");
 
-        if (!xpath.startsWith("//") && !xpath.startsWith("(//")) {
-            throw new RuntimeException(
-                    "Invalid XPath returned by AI: " + xpath);
+            if (xpath.length() > 1
+                    && (xpath.startsWith("\"") && xpath.endsWith("\"")
+                    || xpath.startsWith("'") && xpath.endsWith("'"))) {
+                xpath = xpath.substring(1, xpath.length() - 1).trim();
+            }
+
+            if (xpath.startsWith("/") || xpath.startsWith("(/")) {
+                return xpath;
+            }
         }
 
-        return xpath;
+        throw new RuntimeException("Invalid XPath returned by AI: " + aiResponse);
     }
 }
 

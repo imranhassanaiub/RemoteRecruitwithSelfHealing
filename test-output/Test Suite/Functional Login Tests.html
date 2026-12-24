@@ -55,11 +55,11 @@ function toggleAllBoxes() {
 <body>
 <h2 align='center'>Functional Login Tests</h2><table border='1' align="center">
 <tr>
-<td>Tests passed/Failed/Skipped:</td><td>4/0/0</td>
+<td>Tests passed/Failed/Skipped:</td><td>1/2/1</td>
 </tr><tr>
-<td>Started on:</td><td>Sun Oct 11 16:02:34 BDT 2026</td>
+<td>Started on:</td><td>Thu Dec 24 17:33:32 GMT+06:00 2026</td>
 </tr>
-<tr><td>Total time:</td><td>39 seconds (39990 ms)</td>
+<tr><td>Total time:</td><td>46 seconds (46882 ms)</td>
 </tr><tr>
 <td>Included groups:</td><td></td>
 </tr><tr>
@@ -67,6 +67,125 @@ function toggleAllBoxes() {
 </tr>
 </table><p/>
 <small><i>(Hover the method name to see the test class name)</i></small><p/>
+<table width='100%' border='1' class='invocation-failed'>
+<tr><td colspan='4' align='center'><b>FAILED TESTS</b></td></tr>
+<tr><td><b>Test method</b></td>
+<td><b>Attribute(s)</b></td>
+<td width="30%"><b>Exception</b></td>
+<td width="10%"><b>Time (seconds)</b></td>
+<td><b>Instance</b></td>
+</tr>
+<tr>
+<td title='com.remoterecruit.tests.LoginTest.logintestjobseeker()'><b>logintestjobseeker</b><br>Test class: com.remoterecruit.tests.LoginTest</td>
+<td><div><pre>org.openqa.selenium.NoSuchElementException: Element not found and healing failed: By.xpath: /html[1]/body[1]/div[1]/div[2]/main[1]/nav[1]/div[1]/div[2]/button[1]
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception
+Build info: version: &apos;4.45.0&apos;, revision: &apos;cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e&apos;
+System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;25.0.5.1&apos;
+Driver info: driver.version: SelfHealingDriver
+	at driver.SelfHealingDriver.heal(SelfHealingDriver.java:96)
+	at driver.SelfHealingDriver.findElement(SelfHealingDriver.java:57)
+	at com.remoterecruit.tests.LoginTest.logintestjobseeker(LoginTest.java:29)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+Caused by: java.lang.IllegalStateException: No valid OpenAI key. Set the OPENAI_API_KEY environment variable.
+	at healer.OpenAIHealer.heal(OpenAIHealer.java:37)
+	at driver.SelfHealingDriver.heal(SelfHealingDriver.java:77)
+	... 28 more
+... Removed 25 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace917568725", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace917568725'><pre>org.openqa.selenium.NoSuchElementException: Element not found and healing failed: By.xpath: /html[1]/body[1]/div[1]/div[2]/main[1]/nav[1]/div[1]/div[2]/button[1]
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception
+Build info: version: &apos;4.45.0&apos;, revision: &apos;cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e&apos;
+System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;25.0.5.1&apos;
+Driver info: driver.version: SelfHealingDriver
+	at driver.SelfHealingDriver.heal(SelfHealingDriver.java:96)
+	at driver.SelfHealingDriver.findElement(SelfHealingDriver.java:57)
+	at com.remoterecruit.tests.LoginTest.logintestjobseeker(LoginTest.java:29)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:697)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:1005)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.testng.TestRunner.privateRun(TestRunner.java:744)
+	at org.testng.TestRunner.run(TestRunner.java:616)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+	at org.testng.TestNG.runSuites(TestNG.java:1112)
+	at org.testng.TestNG.run(TestNG.java:1079)
+	at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
+	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
+Caused by: java.lang.IllegalStateException: No valid OpenAI key. Set the OPENAI_API_KEY environment variable.
+	at healer.OpenAIHealer.heal(OpenAIHealer.java:37)
+	at driver.SelfHealingDriver.heal(SelfHealingDriver.java:77)
+	... 28 more
+</pre></div></td>
+<td>10</td>
+<td>com.remoterecruit.tests.LoginTest@3835c46</td></tr>
+<tr>
+<td title='com.remoterecruit.tests.JobPostCreationTest.jobpostcreation()'><b>jobpostcreation</b><br>Test class: com.remoterecruit.tests.JobPostCreationTest</td>
+<td><div><pre>org.openqa.selenium.TimeoutException: Expected condition failed: waiting for element found by By.xpath: //div[normalize-space()=&apos;Your job posts&apos;] to be clickable, but the element was not found: org.openqa.selenium.NoSuchElementException: Element not found and healing failed: By.xpath: //div[normalize-space()=&apos;Your job posts&apos;].
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: &apos;4.45.0&apos;, revision: &apos;cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e&apos;
+System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;25.0.5.1&apos;
+Driver info: driver.SelfHealingDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.113, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: C:\Users\MDD4F2~1.IMR\AppDa...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:65224}, goog:processID: 15324, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:65224/devtoo..., se:cdpVersion: 159.0.8154.113, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: b3320cfd803b1c63e1dd0a629a7e1349
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.remoterecruit.tests.JobPostCreationTest.jobpostcreation(JobPostCreationTest.java:25)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+... Removed 25 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace1103132232", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace1103132232'><pre>org.openqa.selenium.TimeoutException: Expected condition failed: waiting for element found by By.xpath: //div[normalize-space()=&apos;Your job posts&apos;] to be clickable, but the element was not found: org.openqa.selenium.NoSuchElementException: Element not found and healing failed: By.xpath: //div[normalize-space()=&apos;Your job posts&apos;].
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: &apos;4.45.0&apos;, revision: &apos;cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e&apos;
+System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;25.0.5.1&apos;
+Driver info: driver.SelfHealingDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.113, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: C:\Users\MDD4F2~1.IMR\AppDa...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:65224}, goog:processID: 15324, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:65224/devtoo..., se:cdpVersion: 159.0.8154.113, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: b3320cfd803b1c63e1dd0a629a7e1349
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.remoterecruit.tests.JobPostCreationTest.jobpostcreation(JobPostCreationTest.java:25)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:697)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:1005)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.testng.TestRunner.privateRun(TestRunner.java:744)
+	at org.testng.TestRunner.run(TestRunner.java:616)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+	at org.testng.TestNG.runSuites(TestNG.java:1112)
+	at org.testng.TestNG.run(TestNG.java:1079)
+	at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
+	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
+</pre></div></td>
+<td>21</td>
+<td>com.remoterecruit.tests.JobPostCreationTest@6eda5c9</td></tr>
+</table><p>
 <table width='100%' border='1' class='invocation-passed'>
 <tr><td colspan='4' align='center'><b>PASSED TESTS</b></td></tr>
 <tr><td><b>Test method</b></td>
@@ -76,25 +195,49 @@ function toggleAllBoxes() {
 <td><b>Instance</b></td>
 </tr>
 <tr>
-<td title='com.remoterecruit.tests.LoginTest.logintestjobseeker()'><b>logintestjobseeker</b><br>Test class: com.remoterecruit.tests.LoginTest</td>
-<td></td>
-<td>4</td>
-<td>com.remoterecruit.tests.LoginTest@402c4085</td></tr>
-<tr>
-<td title='com.remoterecruit.tests.LoginTest.logintestemployer()'><b>logintestemployer</b><br>Test class: com.remoterecruit.tests.LoginTest</td>
-<td></td>
-<td>13</td>
-<td>com.remoterecruit.tests.LoginTest@402c4085</td></tr>
-<tr>
 <td title='com.remoterecruit.tests.LoginTest.checkLoginPageTitle()'><b>checkLoginPageTitle</b><br>Test class: com.remoterecruit.tests.LoginTest</td>
 <td></td>
-<td>10</td>
-<td>com.remoterecruit.tests.LoginTest@402c4085</td></tr>
+<td>14</td>
+<td>com.remoterecruit.tests.LoginTest@3835c46</td></tr>
+</table><p>
+<table width='100%' border='1' class='invocation-skipped'>
+<tr><td colspan='4' align='center'><b>SKIPPED TESTS</b></td></tr>
+<tr><td><b>Test method</b></td>
+<td><b>Attribute(s)</b></td>
+<td width="30%"><b>Exception</b></td>
+<td width="10%"><b>Time (seconds)</b></td>
+<td><b>Instance</b></td>
+</tr>
 <tr>
-<td title='com.remoterecruit.tests.JobPostCreationTest.jobpostcreation()'><b>jobpostcreation</b><br>Test class: com.remoterecruit.tests.JobPostCreationTest</td>
-<td></td>
-<td>11</td>
-<td>com.remoterecruit.tests.JobPostCreationTest@5890e879</td></tr>
+<td title='com.remoterecruit.tests.LoginTest.logintestemployer()'><b>logintestemployer</b><br>Test class: com.remoterecruit.tests.LoginTest</td>
+<td><div><pre>java.lang.Throwable: Method com.remoterecruit.tests.LoginTest.logintestemployer() on instance com.remoterecruit.tests.LoginTest@3835c46 depends on not successfully finished methods 
+[com.remoterecruit.tests.LoginTest.logintestjobseeker() on instance com.remoterecruit.tests.LoginTest@3835c46]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+... Removed 18 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace1380044647", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace1380044647'><pre>java.lang.Throwable: Method com.remoterecruit.tests.LoginTest.logintestemployer() on instance com.remoterecruit.tests.LoginTest@3835c46 depends on not successfully finished methods 
+[com.remoterecruit.tests.LoginTest.logintestjobseeker() on instance com.remoterecruit.tests.LoginTest@3835c46]
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:159)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.testng.TestRunner.privateRun(TestRunner.java:744)
+	at org.testng.TestRunner.run(TestRunner.java:616)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+	at org.testng.TestNG.runSuites(TestNG.java:1112)
+	at org.testng.TestNG.run(TestNG.java:1079)
+	at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
+	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
+</pre></div></td>
+<td>0</td>
+<td>com.remoterecruit.tests.LoginTest@3835c46</td></tr>
 </table><p>
 </body>
 </html>

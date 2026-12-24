@@ -28,6 +28,11 @@ public class ConfigReader {
     }
 
     public static String getOpenAIKey() {
+        // Prefer the environment so the real key never has to be committed
+        String envKey = System.getenv("OPENAI_API_KEY");
+        if (envKey != null && !envKey.trim().isEmpty()) {
+            return envKey.trim();
+        }
         return properties.getProperty("openai.key");
     }
 }

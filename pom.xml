@@ -40,13 +40,6 @@
 			<version>2.0.16</version>
 			<scope>runtime</scope>
 		</dependency>
-		<dependency>
-			<groupId>org.json</groupId>
-			<artifactId>json</artifactId>
-			<version>20251224</version>
-			<scope>compile</scope>
-
-		</dependency>
 		<!-- https://mvnrepository.com/artifact/org.jsoup/jsoup -->
 		<dependency>
 			<groupId>org.jsoup</groupId>

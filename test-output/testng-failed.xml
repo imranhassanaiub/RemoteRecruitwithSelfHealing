@@ -8,6 +8,13 @@
           <include name="jobpostcreation"/>
         </methods>
       </class> <!-- com.remoterecruit.tests.JobPostCreationTest -->
+      <class name="com.remoterecruit.tests.LoginTest">
+        <methods>
+          <include name="checkLoginPageTitle"/>
+          <include name="logintestemployer"/>
+          <include name="logintestjobseeker"/>
+        </methods>
+      </class> <!-- com.remoterecruit.tests.LoginTest -->
     </classes>
   </test> <!-- Functional Login Tests(failed) -->
 </suite> <!-- Failed suite [Test Suite] -->

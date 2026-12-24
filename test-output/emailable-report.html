@@ -9,13 +9,40 @@
 <table>
 <tr><th>Test</th><th># Passed</th><th># Skipped</th><th># Retried</th><th># Failed</th><th>Time (ms)</th><th>Included Groups</th><th>Excluded Groups</th></tr>
 <tr><th colspan="8">Test Suite</th></tr>
-<tr><td><a href="#t0">Functional Login Tests</a></td><td class="num">4</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">39,990</td><td></td><td></td></tr>
+<tr><td><a href="#t0">Functional Login Tests</a></td><td class="num">1</td><td class="num attn">1</td><td class="num">0</td><td class="num attn">2</td><td class="num">46,882</td><td></td><td></td></tr>
 </table>
-<table id='summary'><thead><tr><th>Class</th><th>Method</th><th>Start</th><th>Time (ms)</th></tr></thead><tbody><tr><th colspan="4">Test Suite</th></tr></tbody><tbody id="t0"><tr><th colspan="4">Functional Login Tests &#8212; passed</th></tr><tr class="passedeven"><td rowspan="1">com.remoterecruit.tests.JobPostCreationTest</td><td><a href="#m0">jobpostcreation</a></td><td rowspan="1">1791712982654</td><td rowspan="1">11620</td></tr><tr class="passedodd"><td rowspan="3">com.remoterecruit.tests.LoginTest</td><td><a href="#m1">checkLoginPageTitle</a></td><td rowspan="1">1791712954330</td><td rowspan="1">10382</td></tr><tr class="passedodd"><td><a href="#m2">logintestemployer</a></td><td rowspan="1">1791712969097</td><td rowspan="1">13553</td></tr><tr class="passedodd"><td><a href="#m3">logintestjobseeker</a></td><td rowspan="1">1791712964725</td><td rowspan="1">4371</td></tr></tbody>
+<table id='summary'><thead><tr><th>Class</th><th>Method</th><th>Start</th><th>Time (ms)</th></tr></thead><tbody><tr><th colspan="4">Test Suite</th></tr></tbody><tbody id="t0"><tr><th colspan="4">Functional Login Tests &#8212; failed</th></tr><tr class="failedeven"><td rowspan="1">com.remoterecruit.tests.JobPostCreationTest</td><td><a href="#m0">jobpostcreation</a></td><td rowspan="1">1798112037576</td><td rowspan="1">21594</td></tr><tr class="failedodd"><td rowspan="1">com.remoterecruit.tests.LoginTest</td><td><a href="#m1">logintestjobseeker</a></td><td rowspan="1">1798112027049</td><td rowspan="1">10516</td></tr><tr><th colspan="4">Functional Login Tests &#8212; skipped</th></tr><tr class="skippedeven"><td rowspan="1">com.remoterecruit.tests.LoginTest</td><td><a href="#m2">logintestemployer</a></td><td rowspan="1">1798112037571</td><td rowspan="1">0</td></tr><tr><th colspan="4">Functional Login Tests &#8212; passed</th></tr><tr class="passedeven"><td rowspan="1">com.remoterecruit.tests.LoginTest</td><td><a href="#m3">checkLoginPageTitle</a></td><td rowspan="1">1798112012324</td><td rowspan="1">14712</td></tr></tbody>
 </table>
-<h2>Functional Login Tests</h2><h3 id="m0">com.remoterecruit.tests.JobPostCreationTest#jobpostcreation</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
-<h3 id="m1">com.remoterecruit.tests.LoginTest#checkLoginPageTitle</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
-<h3 id="m2">com.remoterecruit.tests.LoginTest#logintestemployer</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
-<h3 id="m3">com.remoterecruit.tests.LoginTest#logintestjobseeker</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h2>Functional Login Tests</h2><h3 id="m0">com.remoterecruit.tests.JobPostCreationTest#jobpostcreation</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">org.openqa.selenium.TimeoutException: Expected condition failed: waiting for element found by By.xpath: //div[normalize-space()=&apos;Your job posts&apos;] to be clickable, but the element was not found: org.openqa.selenium.NoSuchElementException: Element not found and healing failed: By.xpath: //div[normalize-space()=&apos;Your job posts&apos;].
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: &apos;4.45.0&apos;, revision: &apos;cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e&apos;
+System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;25.0.5.1&apos;
+Driver info: driver.SelfHealingDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.113, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: C:\Users\MDD4F2~1.IMR\AppDa...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:65224}, goog:processID: 15324, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:65224/devtoo..., se:cdpVersion: 159.0.8154.113, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: b3320cfd803b1c63e1dd0a629a7e1349
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.remoterecruit.tests.JobPostCreationTest.jobpostcreation(JobPostCreationTest.java:25)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+... Removed 25 stack frames</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m1">com.remoterecruit.tests.LoginTest#logintestjobseeker</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">org.openqa.selenium.NoSuchElementException: Element not found and healing failed: By.xpath: /html[1]/body[1]/div[1]/div[2]/main[1]/nav[1]/div[1]/div[2]/button[1]
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception
+Build info: version: &apos;4.45.0&apos;, revision: &apos;cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e&apos;
+System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;25.0.5.1&apos;
+Driver info: driver.version: SelfHealingDriver
+	at driver.SelfHealingDriver.heal(SelfHealingDriver.java:96)
+	at driver.SelfHealingDriver.findElement(SelfHealingDriver.java:57)
+	at com.remoterecruit.tests.LoginTest.logintestjobseeker(LoginTest.java:29)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+Caused by: java.lang.IllegalStateException: No valid OpenAI key. Set the OPENAI_API_KEY environment variable.
+	at healer.OpenAIHealer.heal(OpenAIHealer.java:37)
+	at driver.SelfHealingDriver.heal(SelfHealingDriver.java:77)
+	... 28 more
+... Removed 25 stack frames</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m2">com.remoterecruit.tests.LoginTest#logintestemployer</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">java.lang.Throwable: Method com.remoterecruit.tests.LoginTest.logintestemployer() on instance com.remoterecruit.tests.LoginTest@3835c46 depends on not successfully finished methods 
+[com.remoterecruit.tests.LoginTest.logintestjobseeker() on instance com.remoterecruit.tests.LoginTest@3835c46]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+... Removed 18 stack frames</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m3">com.remoterecruit.tests.LoginTest#checkLoginPageTitle</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
 </body>
 </html>
