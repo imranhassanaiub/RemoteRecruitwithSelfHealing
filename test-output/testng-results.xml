@@ -2,32 +2,47 @@
 <testng-results ignored="0" total="4" passed="1" failed="2" skipped="1">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2026-12-24T17:53:18 GMT+06:00" name="Test Suite" finished-at="2026-12-24T17:54:05 GMT+06:00" duration-ms="47551">
+  <suite started-at="2026-12-24T18:03:31 GMT+06:00" name="Test Suite" finished-at="2026-12-24T18:04:40 GMT+06:00" duration-ms="68690">
     <groups>
     </groups>
-    <test started-at="2026-12-24T17:53:18 GMT+06:00" name="Functional Login Tests" finished-at="2026-12-24T17:54:05 GMT+06:00" duration-ms="47551">
+    <test started-at="2026-12-24T18:03:31 GMT+06:00" name="Functional Login Tests" finished-at="2026-12-24T18:04:40 GMT+06:00" duration-ms="68690">
       <class name="com.remoterecruit.tests.LoginTest">
-        <test-method signature="checkLoginPageTitle()[pri:0, instance:com.remoterecruit.tests.LoginTest@3835c46]" started-at="2026-12-24T17:53:18 GMT+06:00" name="checkLoginPageTitle" finished-at="2026-12-24T17:53:33 GMT+06:00" duration-ms="15435" status="PASS">
+        <test-method signature="checkLoginPageTitle()[pri:0, instance:com.remoterecruit.tests.LoginTest@3835c46]" started-at="2026-12-24T18:03:31 GMT+06:00" name="checkLoginPageTitle" finished-at="2026-12-24T18:03:46 GMT+06:00" duration-ms="14707" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- checkLoginPageTitle -->
-        <test-method signature="logintestjobseeker()[pri:0, instance:com.remoterecruit.tests.LoginTest@3835c46]" started-at="2026-12-24T17:53:33 GMT+06:00" name="logintestjobseeker" finished-at="2026-12-24T17:53:44 GMT+06:00" depends-on-methods="com.remoterecruit.tests.LoginTest.checkLoginPageTitle" duration-ms="10579" status="FAIL">
-          <exception class="org.openqa.selenium.NoSuchElementException">
+        <test-method signature="logintestjobseeker()[pri:0, instance:com.remoterecruit.tests.LoginTest@3835c46]" started-at="2026-12-24T18:03:46 GMT+06:00" name="logintestjobseeker" finished-at="2026-12-24T18:03:59 GMT+06:00" depends-on-methods="com.remoterecruit.tests.LoginTest.checkLoginPageTitle" duration-ms="12893" status="FAIL">
+          <exception class="org.openqa.selenium.ElementNotInteractableException">
             <message>
-              <![CDATA[Element not found and healing failed: By.xpath: /html[1]/body[1]/div[1]/div[2]/main[1]/nav[1]/div[1]/div[2]/button[1]
-For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception
+              <![CDATA[element not interactable
+  (Session info: chrome=159.0.8154.113)
 Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
 System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '25.0.5.1'
-Driver info: driver.version: SelfHealingDriver]]>
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [0c61c770761862da2a88633c27153be1, clickElement {id=f.2AAD630062DA639E64DB38A70CCCFB2E.d.7B68CF027E9D18C4C18092E3A833E568.e.1086}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.113, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: C:\Users\MDD4F2~1.IMR\AppDa...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:52330}, goog:processID: 10988, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:52330/devtoo..., se:cdpVersion: 159.0.8154.113, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Element: [[ChromeDriver: chrome on windows (0c61c770761862da2a88633c27153be1)] -> xpath: //nav/*[1]//button[normalize-space()='Sign In']]
+Session ID: 0c61c770761862da2a88633c27153be1]]>
             </message>
             <full-stacktrace>
-              <![CDATA[org.openqa.selenium.NoSuchElementException: Element not found and healing failed: By.xpath: /html[1]/body[1]/div[1]/div[2]/main[1]/nav[1]/div[1]/div[2]/button[1]
-For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception
+              <![CDATA[org.openqa.selenium.ElementNotInteractableException: element not interactable
+  (Session info: chrome=159.0.8154.113)
 Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
 System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '25.0.5.1'
-Driver info: driver.version: SelfHealingDriver
-at driver.SelfHealingDriver.heal(SelfHealingDriver.java:96)
-at driver.SelfHealingDriver.findElement(SelfHealingDriver.java:57)
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [0c61c770761862da2a88633c27153be1, clickElement {id=f.2AAD630062DA639E64DB38A70CCCFB2E.d.7B68CF027E9D18C4C18092E3A833E568.e.1086}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.113, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: C:\Users\MDD4F2~1.IMR\AppDa...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:52330}, goog:processID: 10988, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:52330/devtoo..., se:cdpVersion: 159.0.8154.113, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Element: [[ChromeDriver: chrome on windows (0c61c770761862da2a88633c27153be1)] -> xpath: //nav/*[1]//button[normalize-space()='Sign In']]
+Session ID: 0c61c770761862da2a88633c27153be1
+at org.openqa.selenium.remote.ErrorCodec.decode(ErrorCodec.java:169)
+at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:143)
+at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:50)
+at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:196)
+at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:217)
+at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:175)
+at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:575)
+at org.openqa.selenium.remote.RemoteWebElement.execute(RemoteWebElement.java:225)
+at org.openqa.selenium.remote.RemoteWebElement.click(RemoteWebElement.java:79)
 at com.remoterecruit.tests.LoginTest.logintestjobseeker(LoginTest.java:29)
 at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
 at java.base/java.lang.reflect.Method.invoke(Method.java:565)
@@ -55,17 +70,13 @@ at org.testng.TestNG.run(TestNG.java:1079)
 at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
 at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
 at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
-Caused by: java.lang.IllegalStateException: No valid OpenAI key. Set the OPENAI_API_KEY environment variable.
-at healer.OpenAIHealer.heal(OpenAIHealer.java:37)
-at driver.SelfHealingDriver.heal(SelfHealingDriver.java:77)
-... 28 more
 ]]>
             </full-stacktrace>
-          </exception> <!-- org.openqa.selenium.NoSuchElementException -->
+          </exception> <!-- org.openqa.selenium.ElementNotInteractableException -->
           <reporter-output>
           </reporter-output>
         </test-method> <!-- logintestjobseeker -->
-        <test-method signature="logintestemployer()[pri:0, instance:com.remoterecruit.tests.LoginTest@3835c46]" started-at="2026-12-24T17:53:44 GMT+06:00" name="logintestemployer" finished-at="2026-12-24T17:53:44 GMT+06:00" depends-on-methods="com.remoterecruit.tests.LoginTest.logintestjobseeker" duration-ms="0" status="SKIP">
+        <test-method signature="logintestemployer()[pri:0, instance:com.remoterecruit.tests.LoginTest@3835c46]" started-at="2026-12-24T18:03:59 GMT+06:00" name="logintestemployer" finished-at="2026-12-24T18:03:59 GMT+06:00" depends-on-methods="com.remoterecruit.tests.LoginTest.logintestjobseeker" duration-ms="0" status="SKIP">
           <exception class="java.lang.Throwable">
             <message>
               <![CDATA[Method com.remoterecruit.tests.LoginTest.logintestemployer() on instance com.remoterecruit.tests.LoginTest@3835c46 depends on not successfully finished methods 
@@ -101,7 +112,7 @@ at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
         </test-method> <!-- logintestemployer -->
       </class> <!-- com.remoterecruit.tests.LoginTest -->
       <class name="com.remoterecruit.tests.JobPostCreationTest">
-        <test-method signature="jobpostcreation()[pri:0, instance:com.remoterecruit.tests.JobPostCreationTest@6eda5c9]" started-at="2026-12-24T17:53:44 GMT+06:00" name="jobpostcreation" finished-at="2026-12-24T17:54:05 GMT+06:00" duration-ms="21469" status="FAIL">
+        <test-method signature="jobpostcreation()[pri:0, instance:com.remoterecruit.tests.JobPostCreationTest@6eda5c9]" started-at="2026-12-24T18:03:59 GMT+06:00" name="jobpostcreation" finished-at="2026-12-24T18:04:40 GMT+06:00" duration-ms="40994" status="FAIL">
           <exception class="org.openqa.selenium.TimeoutException">
             <message>
               <![CDATA[Expected condition failed: waiting for element found by By.xpath: //div[normalize-space()='Your job posts'] to be clickable, but the element was not found: org.openqa.selenium.NoSuchElementException: Element not found and healing failed: By.xpath: //div[normalize-space()='Your job posts'].
@@ -109,8 +120,8 @@ at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
 Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
 System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '25.0.5.1'
 Driver info: driver.SelfHealingDriver
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.113, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: C:\Users\MDD4F2~1.IMR\AppDa...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:50270}, goog:processID: 1988, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:50270/devtoo..., se:cdpVersion: 159.0.8154.113, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: 98c0c4f61afe63bd1ab6b2a3cccdba00]]>
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.113, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: C:\Users\MDD4F2~1.IMR\AppDa...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:52330}, goog:processID: 10988, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:52330/devtoo..., se:cdpVersion: 159.0.8154.113, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 0c61c770761862da2a88633c27153be1]]>
             </message>
             <full-stacktrace>
               <![CDATA[org.openqa.selenium.TimeoutException: Expected condition failed: waiting for element found by By.xpath: //div[normalize-space()='Your job posts'] to be clickable, but the element was not found: org.openqa.selenium.NoSuchElementException: Element not found and healing failed: By.xpath: //div[normalize-space()='Your job posts'].
@@ -118,8 +129,8 @@ Session ID: 98c0c4f61afe63bd1ab6b2a3cccdba00]]>
 Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
 System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '25.0.5.1'
 Driver info: driver.SelfHealingDriver
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.113, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: C:\Users\MDD4F2~1.IMR\AppDa...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:50270}, goog:processID: 1988, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:50270/devtoo..., se:cdpVersion: 159.0.8154.113, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: 98c0c4f61afe63bd1ab6b2a3cccdba00
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.113, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: C:\Users\MDD4F2~1.IMR\AppDa...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:52330}, goog:processID: 10988, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:52330/devtoo..., se:cdpVersion: 159.0.8154.113, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Windows NT 10...., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 0c61c770761862da2a88633c27153be1
 at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
 at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
 at com.remoterecruit.tests.JobPostCreationTest.jobpostcreation(JobPostCreationTest.java:25)
